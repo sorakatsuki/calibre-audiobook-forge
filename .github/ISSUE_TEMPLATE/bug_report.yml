@@ -1,0 +1,50 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Audiobook Forge
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting an issue! Please fill out the details below so we can reproduce it.
+  - type: input
+    id: calibre_version
+    attributes:
+      label: Calibre Version
+      placeholder: e.g., Calibre 9.20 on Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: tts_engine
+    attributes:
+      label: TTS Engine
+      options:
+        - Edge TTS
+        - Kokoro-82M
+        - Piper TTS
+        - OpenAI-Compatible API
+        - Not sure / N/A
+    validations:
+      required: true
+  - type: dropdown
+    id: output_format
+    attributes:
+      label: Output Format
+      options:
+        - Kobo (.mp3z)
+        - Standard (.m4b)
+        - MP3 Folder
+        - Both Kobo (.mp3z) & .m4b
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: What happened vs. what you expected?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Conversion Logs / Error Output
+      render: text

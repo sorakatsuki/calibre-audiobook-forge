@@ -1,0 +1,14 @@
+[project]
+name = "calibre-audiobook-forge"
+version = "1.0.0"
+description = "Calibre plugin to convert EPUB/AZW3 e-books into Kobo (.mp3z), M4B, and MP3 audiobooks with pluggable TTS engines."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Alben Cheung" }
+]
+keywords = ["calibre", "plugin", "audiobook", "tts", "kobo", "mp3z", "m4b", "kokoro", "edge-tts", "piper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest a new TTS engine, output format, or e-reader integration
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Description
+      description: Clearly describe what you would like Audiobook Forge to support.
+    validations:
+      required: true
+  - type: textarea
+    id: target_device
+    attributes:
+      label: Target e-Reader / Player (if applicable)
+      placeholder: e.g., Kobo Libra Colour, PocketBook Era, Boox Page, Audiobookshelf
