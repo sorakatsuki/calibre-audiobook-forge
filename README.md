@@ -63,7 +63,7 @@ See [docs/TTS_ENGINES.md](docs/TTS_ENGINES.md) for full configuration instructio
   - Linux: `sudo apt install ffmpeg`
 
 ### 2. Install the Calibre Plugin
-1. Download `AudiobookForge.zip` from Releases (or build it locally with `python scripts/build_plugin.py`).
+1. Download `AudiobookForge.zip` from the [Latest Release](https://github.com/sorakatsuki/calibre-audiobook-forge/releases/latest) (or build it locally with `python scripts/build_plugin.py`).
 2. Open Calibre → **Preferences** → **Plugins** → **Load plugin from file**.
 3. Select `dist/AudiobookForge.zip` and restart Calibre.
 

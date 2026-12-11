@@ -3,7 +3,12 @@ import tempfile
 import unittest
 import zipfile
 
-from scripts.build_plugin import INCLUDE_FILES, build_plugin
+from scripts.build_plugin import (
+    INCLUDE_FILES,
+    build_plugin,
+    read_plugin_version,
+    validate_tag_version,
+)
 
 
 class TestBuildPlugin(unittest.TestCase):
@@ -21,6 +26,16 @@ class TestBuildPlugin(unittest.TestCase):
                     if name.endswith('.py'):
                         src = zf.read(name).decode('utf-8')
                         compile(src, name, 'exec')
+
+    def test_version_parsing_and_tag_validation(self):
+        self.assertEqual(read_plugin_version(), (1, 0, 0))
+        self.assertEqual(validate_tag_version('v1.0.0'), (1, 0, 0))
+        self.assertEqual(validate_tag_version('1.0.0'), (1, 0, 0))
+        self.assertEqual(validate_tag_version('v1.0.0-rc.1'), (1, 0, 0))
+        with self.assertRaises(ValueError):
+            validate_tag_version('v2.0.0')
+        with self.assertRaises(ValueError):
+            validate_tag_version('not-a-version')
 
 
 if __name__ == '__main__':

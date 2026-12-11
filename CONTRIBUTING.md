@@ -29,3 +29,17 @@ python scripts/build_plugin.py
 - [ ] Plugin zip builds cleanly (`python scripts/build_plugin.py`).
 - [ ] Documentation (`README.md`, `docs/`) updated if options or formats changed.
 - [ ] Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
+
+## Releasing
+
+GitHub Actions (`.github/workflows/release.yml`) automatically runs the test suite, validates that the release tag matches `plugin/__init__.py`, builds `AudiobookForge.zip`, `AudiobookForge-vX.Y.Z.zip`, and `SHA256SUMS.txt`, and attaches them to the GitHub Release.
+
+To cut a release:
+
+1. Bump `version` in `plugin/__init__.py`, `version` in `pyproject.toml`, and add an entry in `CHANGELOG.md`.
+2. Commit the changes to `main`.
+3. Tag and push (or publish a Release in the GitHub UI):
+   ```bash
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
+   ```
